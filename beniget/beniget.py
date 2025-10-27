@@ -1058,7 +1058,6 @@ class DefUseChains(ast.NodeVisitor):
     # slice
 
     def visit_Slice(self, node):
-        dnode = self.chains.setdefault(node, Def(node))
         if node.lower:
             self.visit(node.lower).add_user(dnode)
         if node.upper:
