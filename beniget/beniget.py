@@ -741,7 +741,7 @@ class DefUseChains(ast.NodeVisitor):
 
         for d in body_defs:
             if d in orelse_defs:
-                self.set_definition(d, body_defs[d] + orelse_defs[d])
+                self.set_definition(d, orelse_defs[d] + body_defs[d])
             else:
                 self.extend_definition(d, body_defs[d])
 
