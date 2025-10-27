@@ -93,13 +93,18 @@ class Def(object):
 
     __slots__ = "node", "_users"
 
-    def __init__(self, node):
-        self.node = node
-        self._users = ordered_set()
+    def __repr__(self):
+        return self._repr({})
 
-    def add_user(self, node):
-        assert isinstance(node, Def)
-        self._users.add(node)
+    def _str(self, nodes):
+        if self in nodes:
+            return "(#{})".format(nodes[self])
+        else:
+            nodes[self] = len(nodes)
+            return "{} -> ({})".format(
+                self.name(), ", ".join(u._str(nodes.copy())
+                                       for u in self._users)
+            )
 
     def name(self):
         """
@@ -120,14 +125,12 @@ class Def(object):
         else:
             return type(self.node).__name__
 
-    def users(self):
-        """
-        The list of ast entity that holds a reference to this node
-        """
-        return self._users
+    def __str__(self):
+        return self._str({})
 
-    def __repr__(self):
-        return self._repr({})
+    def __init__(self, node):
+        self.node = node
+        self._users = ordered_set()
 
     def _repr(self, nodes):
         if self in nodes:
@@ -139,18 +142,15 @@ class Def(object):
                                      for u in self._users)
             )
 
-    def __str__(self):
-        return self._str({})
+    def add_user(self, node):
+        assert isinstance(node, Def)
+        self._users.add(node)
 
-    def _str(self, nodes):
-        if self in nodes:
-            return "(#{})".format(nodes[self])
-        else:
-            nodes[self] = len(nodes)
-            return "{} -> ({})".format(
-                self.name(), ", ".join(u._str(nodes.copy())
-                                       for u in self._users)
-            )
+    def users(self):
+        """
+        The list of ast entity that holds a reference to this node
+        """
+        return self._users
 
 
 Builtins = {}
