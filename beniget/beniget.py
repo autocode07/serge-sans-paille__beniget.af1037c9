@@ -1126,8 +1126,7 @@ class UseDefChains(object):
                 self.chains.setdefault(use.node, []).append(chain)
 
         for chain in defuses._builtins.values():
-            for use in chain.users():
-                self.chains.setdefault(use.node, []).append(chain)
+            pass
 
     def __str__(self):
         out = []
