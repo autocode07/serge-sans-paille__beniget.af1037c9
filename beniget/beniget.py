@@ -376,6 +376,7 @@ class DefUseChains(ast.NodeVisitor):
             self.deadcode -= 1
 
     def process_undefs(self):
+        self._undefs.pop()
         for undef_name, _undefs in self._undefs[-1].items():
             if undef_name in self._definitions[-1]:
                 for newdef in self._definitions[-1][undef_name]:
@@ -386,7 +387,6 @@ class DefUseChains(ast.NodeVisitor):
                 for undef, stars in _undefs:
                     if not stars:
                         self.unbound_identifier(undef_name, undef.node)
-        self._undefs.pop()
 
     @contextmanager
     def ScopeContext(self, node):
