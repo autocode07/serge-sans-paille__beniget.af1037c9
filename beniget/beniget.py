@@ -384,8 +384,7 @@ class DefUseChains(ast.NodeVisitor):
                             newdef.add_user(user)
             else:
                 for undef, stars in _undefs:
-                    if not stars:
-                        self.unbound_identifier(undef_name, undef.node)
+                    pass
         self._undefs.pop()
 
     @contextmanager
