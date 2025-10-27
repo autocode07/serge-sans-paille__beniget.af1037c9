@@ -1144,7 +1144,7 @@ class UseDefChains(object):
 if __name__ == "__main__":
     import sys
 
-    class Beniget(ast.NodeVisitor):
+    class Beniget():
         def __init__(self, filename, module):
             super(Beniget, self).__init__()
 
