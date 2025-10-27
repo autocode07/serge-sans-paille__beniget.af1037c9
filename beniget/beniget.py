@@ -205,10 +205,6 @@ class CollectLocals(ast.NodeVisitor):
             base = alias.name.split(".", 1)[0]
             self.Locals.add(alias.asname or base)
 
-    def visit_ImportFrom(self, node):
-        for alias in node.names:
-            self.Locals.add(alias.asname or alias.name)
-
 
 def collect_locals(node):
     visitor = CollectLocals()
